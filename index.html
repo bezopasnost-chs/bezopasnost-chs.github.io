@@ -37,7 +37,7 @@
   *{box-sizing:border-box; margin:0; padding:0}
   html{scroll-behavior:smooth}
   /* якоря не должны уезжать под липкую шапку */
-  #emergency,#regions,#app,#federal,#h-reg{scroll-margin-top:88px}
+  #emergency,#regions,#app,#federal,#h-reg,#h-kit,#regionPanel{scroll-margin-top:88px}
   body{font-family:"Segoe UI",Roboto,Arial,sans-serif; background:linear-gradient(180deg,#faf9ff 0%,#ffffff 30%,#f7f9fd 100%); color:var(--ink); line-height:1.5}
   a{text-decoration:none; color:inherit}
 
@@ -152,7 +152,7 @@
   .rp-head{display:flex; align-items:center; gap:16px; padding-bottom:12px; border-bottom:1px solid var(--line)}
   .rp-head img{width:54px; height:54px; object-fit:contain; flex:none; background:#f6f2ff; border-radius:16px; padding:6px}
   .rp-head h2{font-size:23px; letter-spacing:-.3px}
-  .rp-close{margin-left:auto; border:1px solid var(--line); background:transparent; color:var(--ink-soft); width:34px; height:34px; border-radius:10px; cursor:pointer; font-size:14px; flex:none; transition:border-color .2s ease, color .2s ease}
+  .rp-close{margin-left:auto; border:1px solid var(--line); background:transparent; color:var(--ink-soft); width:44px; height:44px; border-radius:12px; cursor:pointer; font-size:16px; flex:none; transition:border-color .2s ease, color .2s ease}
   .rp-close:hover{border-color:var(--purple-2); color:var(--purple)}
   .rp-sub{font-size:12.5px; font-weight:800; margin:18px 0 6px; color:var(--purple); text-transform:uppercase; letter-spacing:.08em}
   .lead{font-size:14px; color:var(--ink-soft); margin-bottom:10px}
@@ -218,10 +218,31 @@
     box-shadow:0 0 0 0 rgba(224,31,38,.5); animation:sos-pulse 2.6s ease-out infinite}
   @keyframes sos-pulse{0%{box-shadow:0 0 0 0 rgba(224,31,38,.5)} 70%{box-shadow:0 0 0 16px rgba(224,31,38,0)} 100%{box-shadow:0 0 0 0 rgba(224,31,38,0)}}
 
+  /* ── Плитки: отклик на нажатие и знак «открывается» ── */
+  .tile:active{transform:scale(.97)}
+  .tile-arrow{color:var(--purple); font-weight:800; margin-left:5px}
+
+  /* ── Кнопка крупного шрифта в шапке ───────────── */
+  .font-btn{width:34px; height:34px; border-radius:10px; border:1px solid rgba(255,255,255,.25); background:transparent; color:#fff; font-weight:800; font-size:15px; cursor:pointer; flex:none; transition:background .2s ease, border-color .2s ease}
+  .font-btn:hover{border-color:rgba(255,255,255,.5)}
+  .font-btn[aria-pressed="true"]{background:var(--purple); border-color:var(--purple)}
+  body.big-font{zoom:1.22}
+
+  /* ── Чек-лист «Тревожный чемодан» ─────────────── */
+  .kit-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:14px}
+  .kit-card{background:var(--card); border:1px solid rgba(27,16,53,.07); border-radius:20px; padding:16px 18px; box-shadow:var(--shadow-1)}
+  .kit-card h3{font-size:16px; font-weight:800; color:#241147}
+  .kit-hint{font-size:12.5px; color:var(--ink-soft); margin:3px 0 8px}
+  .kit-prog{font-size:12.5px; font-weight:800; color:var(--purple); margin-bottom:6px}
+  .kit-item{display:flex; align-items:flex-start; gap:10px; padding:6px 0; border-bottom:1px dashed rgba(27,16,53,.1); cursor:pointer; font-size:13.5px; line-height:1.4}
+  .kit-item:last-child{border-bottom:none}
+  .kit-item input{width:18px; height:18px; accent-color:var(--purple); flex:none; margin-top:1px; cursor:pointer}
+  .kit-item.done span{color:var(--ink-soft); text-decoration:line-through}
+
   /* ── Печать ───────────────────────────────────── */
   @media print{
     .top-alert,header,nav,.buttons,.rp-close,.region-grid,.region-search,.region-empty,.skip,.sos-num:hover{display:none}
-    body{background:#fff}
+    body{background:#fff; zoom:1}
     .hero{background:#fff; padding:8px 0}
     .hero h2,.hero p{color:#000}
     .hero::before{display:none}
@@ -242,6 +263,8 @@
   /* ── Адаптив ──────────────────────────────────── */
   @media (max-width:960px){
     header{position:static; flex-direction:column; align-items:flex-start}
+    /* шапка не липнет — якорям не нужен большой отступ */
+    #emergency,#regions,#app,#federal,#h-reg,#h-kit,#regionPanel{scroll-margin-top:12px}
     .hero{padding:28px 24px}
     .hero-content{grid-template-columns:1fr; gap:22px}
     .hero h2{font-size:36px}
@@ -270,6 +293,7 @@
     .logo-icon svg{width:38px; height:38px}
     .logo-text h1{font-size:18px}
     .grid{grid-template-columns:1fr}
+    .kit-grid{grid-template-columns:1fr}
     .rp-head img{width:44px; height:44px}
     .rp-head h2{font-size:19px}
     .live{gap:8px 16px}
@@ -301,7 +325,9 @@
     <a href="#h-reg">Ваш регион</a>
     <a href="#app">Приложение МЧС</a>
     <a href="#federal">Ресурсы</a>
+    <a href="#kit">Чемодан</a>
   </nav>
+  <button type="button" id="fontBtn" class="font-btn" aria-pressed="false" title="Крупный шрифт">А</button>
 </header>
 
 <div class="top-alert">Внимание: услышали вой сирен — это сигнал «Внимание всем!». Включите телевизор или радио на местном канале и слушайте речевое сообщение.</div>
@@ -329,30 +355,11 @@
     </div>
   </section>
 
-  <section class="hero">
-  <div class="hero-content">
-    <div>
-      <h2>Безопасность при чрезвычайных ситуациях и сигналах гражданской обороны</h2>
-      <p>Экстренные номера, официальные каналы оповещения вашего региона и приложение «МЧС России» — всё в одном месте. Воронежская, Тульская, Калужская, Тверская и Волгоградская области.</p>
-      <div class="buttons">
-        <a class="btn btn-primary" href="#emergency">Экстренные вызовы</a>
-        <a class="btn btn-outline" href="#app">Приложение МЧС России</a>
-      </div>
-    </div>
-    <div class="status-card" role="status" aria-label="Оперативная обстановка: время и погода в Москве">
-      <h3>Оперативная обстановка</h3>
-      <div class="status-row"><span>Местное время (МСК)</span><b class="status-time" id="mskTime">--:--:--</b></div>
-      <div class="status-row"><span>Погода в Москве</span><span class="live-w status-wx" id="mskW"><span class="w-ic" id="mskWI" aria-hidden="true"></span><span id="mskWT">загружается…</span></span></div>
-      <div class="status-row"><span>Погодные риски</span><span class="badge green" id="wxBadge">—</span></div>
-    </div>
-  </div>
-</section>
-
   <section class="band" aria-labelledby="h-reg">
   <div class="section">
     <div class="section-title">
       <h2 id="h-reg">Ваш регион</h2>
-      <p>Информация открывается только после нажатия на герб региона.</p>
+      <p>Нажмите на герб своего региона — откроются телефоны, каналы оповещения и полезные ссылки.</p>
     </div>
     <div class="region-search">
       <label class="skip" for="regionSearch">Поиск региона</label>
@@ -368,9 +375,11 @@
         <h2 id="rpName"></h2>
         <button type="button" id="rpClose" class="rp-close" aria-label="Скрыть информацию по региону" title="Скрыть">&#10005;</button>
       </div>
-      <div class="live" role="status" aria-label="Текущее время и погода в регионе">
+      <div class="live" role="status" aria-label="Текущее время, погода, воздух и состояние рек в регионе">
         <span class="live-time"><span class="live-dot" aria-hidden="true"></span><b id="regTime">--:--:--</b> местное время региона</span>
         <span class="live-w" id="regW"><span class="w-ic" id="regWI" aria-hidden="true"></span><span id="regWT"></span></span>
+        <span class="live-w" id="regA"></span>
+        <span class="live-w" id="regFlood"></span>
       </div>
       <h3 class="rp-sub">Органы власти и куда обращаться</h3>
       <div class="lead" id="orgLead"></div>
@@ -383,6 +392,26 @@
     </section>
   </div>
   </section>
+
+  <section class="hero">
+  <div class="hero-content">
+    <div>
+      <h2>Действия при ЧС и сигналах ГО</h2>
+      <p>Экстренные номера, официальные каналы оповещения вашего региона и приложение «МЧС России» — всё в одном месте. Воронежская, Тульская, Калужская, Тверская и Волгоградская области.</p>
+      <div class="buttons">
+        <a class="btn btn-primary" href="#emergency">Экстренные вызовы</a>
+        <a class="btn btn-outline" href="#app">Приложение МЧС России</a>
+      </div>
+    </div>
+    <div class="status-card" role="status" aria-label="Оперативная обстановка: время и погода в Москве">
+      <h3>Оперативная обстановка</h3>
+      <div class="status-row"><span>Местное время (МСК)</span><b class="status-time" id="mskTime">--:--:--</b></div>
+      <div class="status-row"><span>Погода в Москве</span><span class="live-w status-wx" id="mskW"><span class="w-ic" id="mskWI" aria-hidden="true"></span><span id="mskWT">загружается…</span></span></div>
+      <div class="status-row"><span>Воздух в Москве</span><span class="live-w status-wx" id="mskA">загружается…</span></div>
+      <div class="status-row"><span>Погодные риски</span><span class="badge green" id="wxBadge">—</span></div>
+    </div>
+  </div>
+</section>
 
   <section class="section" id="app" aria-labelledby="h-app">
     <div class="section-title">
@@ -400,6 +429,14 @@
       <div class="app-card"><img src="data:image/png;base64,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" alt="QR-код: приложение «МЧС России» в App Store"><h3>App Store</h3><p>Для iPhone и iPad</p><p class="store-link"><a href="https://apps.apple.com/app/id1530044766" target="_blank" rel="noopener noreferrer">Открыть в App Store →</a></p></div>
       <div class="app-card"><img src="data:image/png;base64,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" alt="QR-код: приложение «МЧС России» в AppGallery"><h3>Huawei AppGallery</h3><p>Для телефонов Huawei без сервисов Google</p><p class="store-link"><a href="https://appgallery.huawei.com/#/app/C103266817" target="_blank" rel="noopener noreferrer">Открыть в AppGallery →</a></p></div>
     </div>
+  </section>
+
+  <section class="section" id="kit" aria-labelledby="h-kit">
+    <div class="section-title">
+      <h2 id="h-kit">Тревожный чемодан</h2>
+      <p>Соберите заранее — по сигналу «Внимание всем!» на сборы уходят минуты. Отметки сохраняются на этом устройстве и работают без интернета.</p>
+    </div>
+    <div class="kit-grid" id="kitGrid"></div>
   </section>
 
   <section class="band" id="federal" aria-labelledby="h-fed">
@@ -547,7 +584,9 @@ const FEDERAL = [
   {t:"МЧС России — памятки «Безопасность граждан»", u:"https://mchs.gov.ru/deyatelnost/bezopasnost-grazhdan", d:"Библиотека памяток: бытовые ЧС, природа, техногенные аварии, ГО"},
   {t:"Гражданская оборона МЧС России", u:"https://mchs.gov.ru/deyatelnost/grazhdanskaya-oborona", d:"Сигнал «Внимание всем!», укрытия, средства защиты"},
   {t:"МЧС России — Telegram", u:"https://t.me/mchs_official", d:"Официальный федеральный канал"},
-  {t:"МЧС России — MAX", u:"https://max.ru/mchs_official", d:"Официальный канал в мессенджере MAX"}
+  {t:"МЧС России — MAX", u:"https://max.ru/mchs_official", d:"Официальный канал в мессенджере MAX"},
+  {t:"Штормпредупреждения — Гидрометцентр России", u:"https://meteoinfo.ru/hazardsbull", d:"Бюллетень опасных явлений по регионам"},
+  {t:"Гидрометцентр России — Telegram", u:"https://t.me/hmcru", d:"Оперативные штормовые предупреждения"}
 ];
 
 const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
@@ -631,6 +670,62 @@ async function loadWeather(id, geo, tEl, icEl){
 }
 loadWeather("msk", MSK_GEO, document.getElementById("mskWT"), document.getElementById("mskWI"));
 
+// ── Воздух: европейский AQI и PM2.5 (Open-Meteo, без ключа) ──
+const AQI_LBL = [[20,"хороший"],[40,"умеренный"],[60,"вреден чувствительным людям"],[80,"вредный"],[100,"очень вредный"],[1e9,"опасный"]];
+function aqiLabel(v){ for (const [m, l] of AQI_LBL) if (v <= m) return l; return "опасный"; }
+const aCache = {};
+async function loadAir(id, geo, el){
+  if (!el) return;
+  const now = Date.now();
+  if (aCache[id] && now - aCache[id].at < 600000) { el.textContent = aCache[id].txt; return; }
+  try {
+    const ctl = new AbortController();
+    const to = setTimeout(() => ctl.abort(), 6000);
+    const res = await fetch(
+      "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=" + geo[0] + "&longitude=" + geo[1] +
+      "&current=european_aqi,pm2_5&timezone=Europe%2FMoscow",
+      { signal: ctl.signal }
+    );
+    clearTimeout(to);
+    const c = (await res.json()).current;
+    aCache[id] = { at: now, txt: "AQI " + Math.round(c.european_aqi) + " (" + aqiLabel(c.european_aqi) + "), PM2.5 " + Math.round(c.pm2_5) };
+    el.textContent = aCache[id].txt;
+  } catch (e) {
+    el.style.display = "none"; // без сети строка просто исчезает
+  }
+}
+loadAir("msk", MSK_GEO, document.getElementById("mskA"));
+
+// ── Реки: прогноз стока на 5 дней (GloFAS через Open-Meteo Flood API) ──
+const fCache = {};
+async function loadFlood(key, geo){
+  const el = document.getElementById("regFlood");
+  if (!el) return;
+  const now = Date.now();
+  if (fCache[key] && now - fCache[key].at < 1800000) { el.textContent = fCache[key].txt; return; }
+  try {
+    const ctl = new AbortController();
+    const to = setTimeout(() => ctl.abort(), 7000);
+    const res = await fetch(
+      "https://flood-api.open-meteo.com/v1/flood?latitude=" + geo[0] + "&longitude=" + geo[1] +
+      "&daily=river_discharge&forecast_days=5",
+      { signal: ctl.signal }
+    );
+    clearTimeout(to);
+    const d = (await res.json()).daily;
+    const arr = d.river_discharge.map(Number).filter(v => !isNaN(v));
+    if (arr.length < 2) throw 0;
+    const first = arr[0], last = arr[arr.length - 1];
+    let trend = "сток стабильный";
+    if (last > first * 1.3) trend = "вода поднимается";
+    else if (last < first * 0.7) trend = "вода спадает";
+    fCache[key] = { at: now, txt: "Ближайшая река, прогноз на 5 дней: " + trend };
+    el.textContent = fCache[key].txt;
+  } catch (e) {
+    el.style.display = "none";
+  }
+}
+
 const ICONS = {
   mx: '<span class="net mx" title="MAX" aria-label="Мессенджер MAX">MAX</span>',
   vk: '<span class="net vk" title="VK" aria-label="ВКонтакте"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.489.004.729-.003h3.564l.73.003.914.01.433.007.418.011.403.014.388.016.374.021.36.025.345.03.333.033c1.74.196 2.933.616 3.833 1.516.9.9 1.32 2.092 1.516 3.833l.034.333.029.346.025.36.02.373.025.588.012.41.013.644.009.915.004.98-.001 3.313-.003.73-.01.914-.007.433-.011.418-.014.403-.016.388-.021.374-.025.36-.03.345-.033.333c-.196 1.74-.616 2.933-1.516 3.833-.9.9-2.092 1.32-3.833 1.516l-.333.034-.346.029-.36.025-.373.02-.588.025-.41.012-.644.013-.915.009-.98.004-3.313-.001-.73-.003-.914-.01-.433-.007-.418-.011-.403-.014-.388-.016-.374-.021-.36-.025-.345-.03-.333-.033c-1.74-.196-2.933-.616-3.833-1.516-.9-.9-1.32-2.092-1.516-3.833l-.034-.333-.029-.346-.025-.36-.02-.373-.025-.588-.012-.41-.013-.644-.009-.915-.004-.98.001-3.313.003-.73.01-.914.007-.433.011-.418.014-.403.016-.388.021-.374.025-.36.03-.345.033-.333c.196-1.74.616-2.933 1.516-3.833.9-.9 2.092-1.32 3.833-1.516l.333-.034.346-.029.36-.025.373-.02.588-.025.41-.012.644-.013.915-.009ZM6.79 7.3H4.05c.13 6.24 3.25 9.99 8.72 9.99h.31v-3.57c2.01.2 3.53 1.67 4.14 3.57h2.84c-.78-2.84-2.83-4.41-4.11-5.01 1.28-.74 3.08-2.54 3.51-4.98h-2.58c-.56 1.98-2.22 3.78-3.8 3.95V7.3H10.5v6.92c-1.6-.4-3.62-2.34-3.71-6.92Z"/></svg></span>',
@@ -665,7 +760,13 @@ function renderRegion(key){
   panel.hidden = false;
   const regW = document.getElementById("regW");
   regW.style.display = "";
+  const regA = document.getElementById("regA");
+  regA.style.display = "";
+  const regFlood = document.getElementById("regFlood");
+  regFlood.style.display = "";
   loadWeather("reg-" + key, GEO[key], document.getElementById("regWT"), document.getElementById("regWI"));
+  loadAir("reg-" + key, GEO[key], regA);
+  loadFlood(key, GEO[key]);
   document.querySelectorAll(".tile").forEach(t => {
     const on = t.dataset.k === key;
     t.classList.toggle("active", on);
@@ -691,7 +792,7 @@ Object.entries(REGIONS).forEach(([k, r]) => {
   b.setAttribute("aria-expanded", "false");
   b.setAttribute("aria-controls", "regionPanel");
   // подпись с типом региона: «Воронежская область»; для республик — «Республика …» с прописной
-  b.innerHTML = `<img src="${GERB[k]}" alt=""><span class="tile-name">${esc(r.name)}</span><span class="tile-code">Регион ${r.code}</span>`;
+  b.innerHTML = `<img src="${GERB[k]}" alt=""><span class="tile-name">${esc(r.name)}</span><span class="tile-code">Регион ${r.code}<span class="tile-arrow" aria-hidden="true">&#8594;</span></span>`;
   b.onclick = () => {
     renderRegion(k);
     try { history.replaceState(null, "", "#" + k); } catch (e) { /* file:// в старых браузерах — не критично */ }
@@ -771,6 +872,91 @@ document.getElementById("fedCards").innerHTML =
   FEDERAL.map(c => card({...c, net:null})).join("");
 
 // панель региона открывается строго по нажатию — ничего не открываем сами
+
+// ── Тревожный чемодан: чек-листы дом/работа/машина, отметки в localStorage ──
+const KIT = {
+  home: { t:"Дом", hint:"сумка на каждого члена семьи, собранная заранее", items:[
+    "Документы в водонепроницаемой упаковке и наличные",
+    "Вода: 2–3 литра на человека в день",
+    "Продукты длительного хранения на 2–3 дня",
+    "Лекарства первой необходимости и аптечка",
+    "Фонарик и запас батареек",
+    "Радио на батарейках или пауэрбанк с радиоприёмником",
+    "Пауэрбанк и провода для зарядки",
+    "Одежда по сезону, сменное бельё, дождевик",
+    "Средства гигиены и влажные салфетки",
+    "Свисток — подать сигнал, если застряли"
+  ]},
+  work: { t:"Работа", hint:"минимум на сутки в офисе или на объекте", items:[
+    "Копии документов в сумке",
+    "Вода 1–2 литра",
+    "Перекус на сутки: батончики, орехи",
+    "Личные лекарства",
+    "Фонарик",
+    "Заряженный пауэрбанк",
+    "Удобная обувь — уходить, возможно, пешком",
+    "Респиратор или маски"
+  ]},
+  car: { t:"Машина", hint:"на случай эвакуации или ночёвки в пробке", items:[
+    "Аптечка и огнетушитель (проверить срок)",
+    "Знак аварийной остановки",
+    "Вода 3–5 литров и перекус",
+    "Тёплый плед на каждого пассажира",
+    "Фонарик",
+    "Буксировочный трос",
+    "Провода для прикуривания",
+    "Лопата и скребок (зимой)",
+    "Зарядный кабель для телефона"
+  ]}
+};
+(() => {
+  const grid = document.getElementById("kitGrid");
+  if (!grid) return;
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem("chs-kit") || "{}"); } catch (e) { saved = {}; }
+  const paint = [];
+  for (const [key, grp] of Object.entries(KIT)) {
+    const done = (saved[key] || []).filter(i => grp.items[i]);
+    paint.push('<div class="kit-card"><h3>' + esc(grp.t) + '</h3><p class="kit-hint">' + esc(grp.hint) + '</p>' +
+      '<p class="kit-prog" id="kitProg-' + key + '"></p>');
+    grp.items.forEach((it, i) => {
+      const on = (saved[key] || []).includes(i);
+      paint.push('<label class="kit-item' + (on ? " done" : "") + '"><input type="checkbox" data-g="' + key + '" data-i="' + i + '"' + (on ? " checked" : "") + '><span>' + esc(it) + '</span></label>');
+    });
+    paint.push("</div>");
+  }
+  grid.innerHTML = paint.join("");
+  const upd = () => {
+    const st = {};
+    grid.querySelectorAll("input").forEach(ch => {
+      st[ch.dataset.g] = st[ch.dataset.g] || [];
+      if (ch.checked) st[ch.dataset.g].push(+ch.dataset.i);
+      ch.closest(".kit-item").classList.toggle("done", ch.checked);
+    });
+    for (const key of Object.keys(KIT)) {
+      const p = document.getElementById("kitProg-" + key);
+      if (p) p.textContent = (st[key] || []).length + " из " + KIT[key].items.length + " собрано";
+    }
+    try { localStorage.setItem("chs-kit", JSON.stringify(st)); } catch (e) { /* приватный режим */ }
+  };
+  upd();
+  grid.addEventListener("change", upd);
+})();
+
+// ── Крупный шрифт: увеличивает всю страницу, выбор запоминается ──
+(() => {
+  const btn = document.getElementById("fontBtn");
+  if (!btn) return;
+  let on = false;
+  try { on = localStorage.getItem("chs-bigfont") === "1"; } catch (e) {}
+  const apply = v => {
+    document.body.classList.toggle("big-font", v);
+    btn.setAttribute("aria-pressed", v ? "true" : "false");
+    try { localStorage.setItem("chs-bigfont", v ? "1" : "0"); } catch (e) {}
+  };
+  apply(on);
+  btn.addEventListener("click", () => apply(!document.body.classList.contains("big-font")));
+})();
 
 // ── Кнопка «Наверх»: появляется после прокрутки ~2 экранов ──
 (() => {
