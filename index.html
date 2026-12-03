@@ -691,7 +691,7 @@ Object.entries(REGIONS).forEach(([k, r]) => {
   b.setAttribute("aria-expanded", "false");
   b.setAttribute("aria-controls", "regionPanel");
   // подпись с типом региона: «Воронежская область»; для республик — «Республика …» с прописной
-  b.innerHTML = `<img src="${GERB[k]}" alt=""><span class="tile-name">${esc(r.name)}</span><span class="tile-code">регион ${r.code}</span>`;
+  b.innerHTML = `<img src="${GERB[k]}" alt=""><span class="tile-name">${esc(r.name)}</span><span class="tile-code">Регион ${r.code}</span>`;
   b.onclick = () => {
     renderRegion(k);
     try { history.replaceState(null, "", "#" + k); } catch (e) { /* file:// в старых браузерах — не критично */ }
