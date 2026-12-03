@@ -37,7 +37,7 @@
   *{box-sizing:border-box; margin:0; padding:0}
   html{scroll-behavior:smooth}
   /* якоря не должны уезжать под липкую шапку */
-  #emergency,#warn,#regions,#app,#federal,#h-reg,#h-kit,#regionPanel{scroll-margin-top:88px}
+  #emergency,#regions,#app,#federal,#h-reg,#h-kit,#regionPanel{scroll-margin-top:88px}
   body{font-family:"Segoe UI",Roboto,Arial,sans-serif; background:linear-gradient(180deg,#faf9ff 0%,#ffffff 30%,#f7f9fd 100%); color:var(--ink); line-height:1.5}
   a{text-decoration:none; color:inherit}
 
@@ -218,13 +218,8 @@
     box-shadow:0 0 0 0 rgba(224,31,38,.5); animation:sos-pulse 2.6s ease-out infinite}
   @keyframes sos-pulse{0%{box-shadow:0 0 0 0 rgba(224,31,38,.5)} 70%{box-shadow:0 0 0 16px rgba(224,31,38,0)} 100%{box-shadow:0 0 0 0 rgba(224,31,38,0)}}
 
-  /* ── Экстренные предупреждения (расчёт по прогнозу) ── */
-  .warn-box{display:grid; gap:10px}
-  .warn-row{display:flex; align-items:center; gap:12px; flex-wrap:wrap; background:var(--card); border:1px solid var(--line); border-left:4px solid var(--teal); border-radius:14px; padding:12px 16px; font-size:14.5px; box-shadow:var(--shadow-1)}
-  .warn-row b{color:#241147; font-size:15px}
-  .warn-row .badge{flex:none}
-  .warn-mid{border-left-color:var(--amber)}
-  .warn-high{border-left-color:var(--red)}
+  /* ── Предупреждения (расчёт по прогнозу) ─────── */
+  .warn-line{color:var(--amber); font-weight:600}
 
   /* ── Плитки: отклик на нажатие и знак «открывается» ── */
   .tile:active{transform:scale(.97)}
@@ -272,7 +267,7 @@
   @media (max-width:960px){
     header{position:static; flex-direction:column; align-items:flex-start}
     /* шапка не липнет — якорям не нужен большой отступ */
-    #emergency,#warn,#regions,#app,#federal,#h-reg,#h-kit,#regionPanel{scroll-margin-top:12px}
+    #emergency,#regions,#app,#federal,#h-reg,#h-kit,#regionPanel{scroll-margin-top:12px}
     .hero{padding:28px 24px}
     .hero-content{grid-template-columns:1fr; gap:22px}
     .hero h2{font-size:36px}
@@ -330,7 +325,6 @@
   </div>
   <nav aria-label="Разделы страницы">
     <a href="#emergency">Экстренные службы</a>
-    <a href="#warn">Предупреждения</a>
     <a href="#h-reg">Ваш регион</a>
     <a href="#app">Приложение МЧС</a>
     <a href="#federal">Ресурсы</a>
@@ -364,14 +358,6 @@
     </div>
   </section>
 
-  <section class="section" id="warn" aria-labelledby="h-warn">
-    <div class="section-title">
-      <h2 id="h-warn">Экстренные предупреждения</h2>
-      <p>Автоматический расчёт по прогнозу погоды на ближайшие три дня. Это не официальный документ: штормовые предупреждения публикует Гидрометцентр России и ГУ МЧС региона — ссылки в разделе «Ваш регион» и «Федеральные ресурсы».</p>
-    </div>
-    <div id="warnBox" class="warn-box" role="status" aria-live="polite">Проверяем прогноз по пяти регионам…</div>
-  </section>
-
   <section class="band" aria-labelledby="h-reg">
   <div class="section">
     <div class="section-title">
@@ -395,6 +381,7 @@
       <div class="live" role="status" aria-label="Текущее время и погода в регионе">
         <span class="live-time"><span class="live-dot" aria-hidden="true"></span><b id="regTime">--:--:--</b> местное время региона</span>
         <span class="live-w" id="regW"><span class="w-ic" id="regWI" aria-hidden="true"></span><span id="regWT"></span></span>
+        <span class="live-w warn-line" id="regWarn" hidden></span>
       </div>
       <h3 class="rp-sub">Органы власти и куда обращаться</h3>
       <div class="lead" id="orgLead"></div>
@@ -418,11 +405,12 @@
         <a class="btn btn-outline" href="#app">Приложение МЧС России</a>
       </div>
     </div>
-    <div class="status-card" role="status" aria-label="Оперативная обстановка: время и погода в Москве">
+    <div class="status-card" role="status" aria-label="Оперативная обстановка: время, погода и предупреждения по регионам">
       <h3>Оперативная обстановка</h3>
       <div class="status-row"><span>Местное время (МСК)</span><b class="status-time" id="mskTime">--:--:--</b></div>
       <div class="status-row"><span>Погода в Москве</span><span class="live-w status-wx" id="mskW"><span class="w-ic" id="mskWI" aria-hidden="true"></span><span id="mskWT">загружается…</span></span></div>
       <div class="status-row"><span>Погодные риски</span><span class="badge green" id="wxBadge">—</span></div>
+      <div class="status-row" title="Автоматический расчёт по прогнозу Open-Meteo на 3 дня по критериям Росгидромета. Официальные штормовые предупреждения публикует Гидрометцентр России и ГУ МЧС региона."><span>Предупреждения, 5 регионов</span><span class="status-wx" id="warnRow">проверяем прогноз…</span></div>
     </div>
   </div>
 </section>
@@ -684,18 +672,20 @@ async function loadWeather(id, geo, tEl, icEl){
 }
 loadWeather("msk", MSK_GEO, document.getElementById("mskWT"), document.getElementById("mskWI"));
 
-// ── Экстренные предупреждения: считаем сами по прогнозу Open-Meteo,
-// пороги взяты по критериям НЯ/ОЯ Росгидромета (ветер, осадки, ледяной
-// дождь, туман, мороз). Официальные штормовые — Гидрометцентр и ГУ МЧС ──
-const WARN_NAMES = { vrn:"Воронежская область", tula:"Тульская область", kal:"Калужская область", tver:"Тверская область", vol:"Волгоградская область" };
+// ── Штормовые предупреждения: считаем сами по прогнозу Open-Meteo на 3 дня,
+// пороги — по критериям НЯ/ОЯ Росгидромета (ветер, осадки, ледяной дождь,
+// туман, мороз). Официальные штормовые — Гидрометцентр и ГУ МЧС региона ──
+const WARN_SHORT = { vrn:"Воронежская", tula:"Тульская", kal:"Калужская", tver:"Тверская", vol:"Волгоградская" };
 const dayFmt = new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long", timeZone: "Europe/Moscow" });
+const warnData = {};    // ключ региона → [{lvl, txt, day}]
+let warnRegion = null;  // регион открытой панели
 async function loadWarnings(){
-  const box = document.getElementById("warnBox");
-  if (!box) return;
+  const row = document.getElementById("warnRow");
+  if (!row) return;
   const ctl = new AbortController();
   const to = setTimeout(() => ctl.abort(), 8000);
   try {
-    const perRegion = await Promise.all(Object.entries(GEO).map(async ([k, geo]) => {
+    await Promise.all(Object.entries(GEO).map(async ([k, geo]) => {
       const res = await fetch(
         "https://api.open-meteo.com/v1/forecast?latitude=" + geo[0] + "&longitude=" + geo[1] +
         "&daily=wind_speed_10m_max,precipitation_sum,weather_code,temperature_2m_min&forecast_days=3&timezone=Europe%2FMoscow&wind_speed_unit=ms",
@@ -724,22 +714,31 @@ async function loadWarnings(){
         else if (tmin <= -20) { lvl = Math.max(lvl, 1); txt = txt ? txt + ", мороз до " + tmin + "°" : "мороз до " + tmin + "°"; }
         if (lvl) rows.push({ lvl, txt, day: i === 0 ? "сегодня" : i === 1 ? "завтра" : dayFmt.format(new Date(day)) });
       });
-      return rows.map(x => ({ ...x, reg: WARN_NAMES[k] }));
+      warnData[k] = rows;
     }));
     clearTimeout(to);
-    const all = perRegion.flat().sort((a, b) => b.lvl - a.lvl);
-    box.innerHTML = all.length
-      ? all.map(w =>
-          '<div class="warn-row ' + (w.lvl === 2 ? "warn-high" : "warn-mid") + '">' +
-          '<span class="badge ' + (w.lvl === 2 ? "red" : "orange") + '">' + (w.lvl === 2 ? "опасно" : "внимание") + '</span>' +
-          '<b>' + w.reg + '</b><span>' + w.day + ": " + esc(w.txt) + '</span></div>'
-        ).join("")
-      : '<div class="warn-row"><span class="badge green">Норма</span><span>Опасных явлений по прогнозу на три дня в пяти регионах нет.</span></div>';
+    const all = Object.entries(warnData).flatMap(([k, rs]) => rs.map(r => ({ ...r, k })))
+      .sort((a, b) => b.lvl - a.lvl);
+    if (!all.length) {
+      row.innerHTML = '<span class="badge green">нет</span>';
+    } else {
+      const first = all[0], extra = all.length - 1;
+      row.innerHTML = '<span class="badge ' + (first.lvl === 2 ? "red" : "orange") + '">' + (first.lvl === 2 ? "опасно" : "внимание") + '</span>' +
+        '<span>' + esc(WARN_SHORT[first.k] + ": " + first.txt + " (" + first.day + ")") +
+        (extra ? " + ещ&#1105; " + extra : "") + '</span>';
+    }
+    paintRegWarn();
   } catch (e) {
-    box.innerHTML = '<div class="warn-row"><span class="badge orange">Нет данных</span><span>Прогноз не загрузился' +
-      (navigator.onLine ? " — обновите страницу" : " — нет сети") +
-      '. Официальные предупреждения смотрите у Гидрометцентра в разделе «Федеральные ресурсы».</span></div>';
+    row.innerHTML = '<span class="badge orange">нет данных</span>';
   }
+}
+function paintRegWarn(){
+  const el = document.getElementById("regWarn");
+  if (!el) return;
+  const rows = warnData[warnRegion];
+  if (!warnRegion || !rows || !rows.length) { el.hidden = true; return; }
+  el.hidden = false;
+  el.innerHTML = "<b>Предупреждения (расч&#1105;т):</b> " + rows.map(w => w.day + " — " + esc(w.txt)).join(", ");
 }
 loadWarnings();
 setInterval(loadWarnings, 1800000); // освежаем раз в полчаса
@@ -779,6 +778,8 @@ function renderRegion(key){
   const regW = document.getElementById("regW");
   regW.style.display = "";
   loadWeather("reg-" + key, GEO[key], document.getElementById("regWT"), document.getElementById("regWI"));
+  warnRegion = key;
+  paintRegWarn();
   document.querySelectorAll(".tile").forEach(t => {
     const on = t.dataset.k === key;
     t.classList.toggle("active", on);
@@ -790,6 +791,7 @@ function renderRegion(key){
 
 function closeRegion(){
   document.getElementById("regionPanel").hidden = true;
+  warnRegion = null;
   document.querySelectorAll(".tile").forEach(t => {
     t.classList.remove("active");
     t.setAttribute("aria-expanded", "false");
