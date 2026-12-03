@@ -381,7 +381,7 @@
       <div class="live" role="status" aria-label="Текущее время и погода в регионе">
         <span class="live-time"><span class="live-dot" aria-hidden="true"></span><b id="regTime">--:--:--</b> местное время региона</span>
         <span class="live-w" id="regW"><span class="w-ic" id="regWI" aria-hidden="true"></span><span id="regWT"></span></span>
-        <span class="live-w warn-line" id="regWarn" hidden></span>
+        <span class="live-w warn-line" id="regWarn" hidden></span><!-- «По прогнозу: …» — неблагоприятная погода на 3 дня -->
       </div>
       <h3 class="rp-sub">Органы власти и куда обращаться</h3>
       <div class="lead" id="orgLead"></div>
@@ -405,12 +405,11 @@
         <a class="btn btn-outline" href="#app">Приложение МЧС России</a>
       </div>
     </div>
-    <div class="status-card" role="status" aria-label="Оперативная обстановка: время, погода и предупреждения по регионам">
+    <div class="status-card" role="status" aria-label="Оперативная обстановка: время и погода в Москве">
       <h3>Оперативная обстановка</h3>
       <div class="status-row"><span>Местное время (МСК)</span><b class="status-time" id="mskTime">--:--:--</b></div>
       <div class="status-row"><span>Погода в Москве</span><span class="live-w status-wx" id="mskW"><span class="w-ic" id="mskWI" aria-hidden="true"></span><span id="mskWT">загружается…</span></span></div>
       <div class="status-row"><span>Погодные риски</span><span class="badge green" id="wxBadge">—</span></div>
-      <div class="status-row" title="Автоматический расчёт по прогнозу Open-Meteo на 3 дня по критериям Росгидромета. Официальные штормовые предупреждения публикует Гидрометцентр России и ГУ МЧС региона."><span>Предупреждения, 5 регионов</span><span class="status-wx" id="warnRow">проверяем прогноз…</span></div>
     </div>
   </div>
 </section>
@@ -672,16 +671,14 @@ async function loadWeather(id, geo, tEl, icEl){
 }
 loadWeather("msk", MSK_GEO, document.getElementById("mskWT"), document.getElementById("mskWI"));
 
-// ── Штормовые предупреждения: считаем сами по прогнозу Open-Meteo на 3 дня,
+// ── Неблагоприятная погода в регионах: считаем по прогнозу Open-Meteo на 3 дня,
 // пороги — по критериям НЯ/ОЯ Росгидромета (ветер, осадки, ледяной дождь,
-// туман, мороз). Официальные штормовые — Гидрометцентр и ГУ МЧС региона ──
-const WARN_SHORT = { vrn:"Воронежская", tula:"Тульская", kal:"Калужская", tver:"Тверская", vol:"Волгоградская" };
+// туман, мороз). Показывается только в карточке региона («По прогнозу: …»).
+// Официальные штормовые — Гидрометцентр и ГУ МЧС региона ──
 const dayFmt = new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long", timeZone: "Europe/Moscow" });
 const warnData = {};    // ключ региона → [{lvl, txt, day}]
 let warnRegion = null;  // регион открытой панели
 async function loadWarnings(){
-  const row = document.getElementById("warnRow");
-  if (!row) return;
   const ctl = new AbortController();
   const to = setTimeout(() => ctl.abort(), 8000);
   try {
@@ -717,20 +714,8 @@ async function loadWarnings(){
       warnData[k] = rows;
     }));
     clearTimeout(to);
-    const all = Object.entries(warnData).flatMap(([k, rs]) => rs.map(r => ({ ...r, k })))
-      .sort((a, b) => b.lvl - a.lvl);
-    if (!all.length) {
-      row.innerHTML = '<span class="badge green">нет</span>';
-    } else {
-      const first = all[0], extra = all.length - 1;
-      row.innerHTML = '<span class="badge ' + (first.lvl === 2 ? "red" : "orange") + '">' + (first.lvl === 2 ? "опасно" : "внимание") + '</span>' +
-        '<span>' + esc(WARN_SHORT[first.k] + ": " + first.txt + " (" + first.day + ")") +
-        (extra ? " + ещ&#1105; " + extra : "") + '</span>';
-    }
     paintRegWarn();
-  } catch (e) {
-    row.innerHTML = '<span class="badge orange">нет данных</span>';
-  }
+  } catch (e) { /* нет сети — строка в карточке региона просто не появится */ }
 }
 function paintRegWarn(){
   const el = document.getElementById("regWarn");
@@ -738,7 +723,7 @@ function paintRegWarn(){
   const rows = warnData[warnRegion];
   if (!warnRegion || !rows || !rows.length) { el.hidden = true; return; }
   el.hidden = false;
-  el.innerHTML = "<b>Предупреждения (расч&#1105;т):</b> " + rows.map(w => w.day + " — " + esc(w.txt)).join(", ");
+  el.innerHTML = "<b>По прогнозу:</b> " + rows.map(w => w.day + " — " + esc(w.txt)).join(", ");
 }
 loadWarnings();
 setInterval(loadWarnings, 1800000); // освежаем раз в полчаса
