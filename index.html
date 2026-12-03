@@ -132,6 +132,7 @@
   .region-search input::placeholder{color:var(--ink-soft)}
   .region-empty{display:none; font-size:13.5px; font-weight:600; color:var(--ink-soft); margin-top:10px}
   .region-empty.show{display:block}
+  .search-hint{margin:7px 2px 0; font-size:12.5px; color:var(--ink-soft)}
 
   /* ── Плитки регионов с гербами ────────────────── */
   .region-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:14px; margin-bottom:2px}
@@ -355,7 +356,8 @@
     </div>
     <div class="region-search">
       <label class="skip" for="regionSearch">Поиск региона</label>
-      <input type="search" id="regionSearch" placeholder="Найти регион — например, Тула" autocomplete="off">
+      <input type="search" id="regionSearch" placeholder="Найти регион — например, Тула, Volgograd или 34" autocomplete="off">
+      <p class="search-hint">Поиск понимает первые буквы, полное название, город и код региона, латиницу и опечатки.</p>
     </div>
     <nav class="region-grid" id="regions" aria-label="Выбор региона"></nav>
     <p class="region-empty" id="regionEmpty">Такого региона на вкладке нет — проверьте написание.</p>
@@ -688,7 +690,8 @@ Object.entries(REGIONS).forEach(([k, r]) => {
   b.type = "button"; b.className = "tile"; b.dataset.k = k;
   b.setAttribute("aria-expanded", "false");
   b.setAttribute("aria-controls", "regionPanel");
-  b.innerHTML = `<img src="${GERB[k]}" alt=""><span class="tile-name">${esc(r.short)}</span><span class="tile-code">регион ${r.code}</span>`;
+  // подпись с типом региона: «Воронежская область»; для республик — «Республика …» с прописной
+  b.innerHTML = `<img src="${GERB[k]}" alt=""><span class="tile-name">${esc(r.name)}</span><span class="tile-code">регион ${r.code}</span>`;
   b.onclick = () => {
     renderRegion(k);
     try { history.replaceState(null, "", "#" + k); } catch (e) { /* file:// в старых браузерах — не критично */ }
@@ -697,17 +700,69 @@ Object.entries(REGIONS).forEach(([k, r]) => {
 });
 document.getElementById("rpClose").onclick = closeRegion;
 
-// ── Поиск по регионам: фильтр плиток по названию или коду ──
+// ── Поиск по регионам: подстрока и первые буквы, город и код,
+// транслитерация латиницы, опечатки (Левенштейн), ошибочная раскладка ──
 const rSearch = document.getElementById("regionSearch");
+const CITY = { vrn:"Воронеж", tula:"Тула", kal:"Калуга", tver:"Тверь", vol:"Волгоград" };
+// транслитерация латиницы: voronezhskaya → воронежская
+const TR = [["shch","щ"],["zh","ж"],["kh","х"],["sh","ш"],["ch","ч"],["ts","ц"],["ya","я"],["yu","ю"],["yo","ё"],["ja","я"],["ju","ю"],["jo","ё"],
+  ["a","а"],["b","б"],["v","в"],["g","г"],["d","д"],["e","е"],["z","з"],["i","и"],["j","й"],["k","к"],["l","л"],["m","м"],["n","н"],["o","о"],["p","п"],
+  ["r","р"],["s","с"],["t","т"],["u","у"],["f","ф"],["h","х"],["y","ы"],["c","ц"],["w","в"],["x","х"],["q","к"]];
+function translit(s){
+  let out = "";
+  outer: for (let i = 0; i < s.length; ) {
+    for (const [lat, cyr] of TR)
+      if (s.startsWith(lat, i)) { out += cyr; i += lat.length; continue outer; }
+    out += s[i]; i++;
+  }
+  return out;
+}
+// qwerty → йцукен: если забыли переключить раскладку
+const LAYOUT = {q:"й",w:"ц",e:"у",r:"к",t:"е",y:"н",u:"г",i:"ш",o:"щ",p:"з","[":"х","]":"ъ",a:"ф",s:"ы",d:"в",f:"а",g:"п",h:"р",j:"о",k:"л",l:"д",
+  ";":"ж","'":"э",z:"я",x:"ч",c:"с",v:"м",b:"и",n:"т",m:"ь",",":"б",".":"ю","/":".","`":"ё"};
+const relayout = s => [...s].map(c => LAYOUT[c] ?? c).join("");
+// расстояние Левенштейна — для опечаток
+function lev(a, b){
+  if (Math.abs(a.length - b.length) > 3) return 9;
+  let prev = Array.from({length: b.length + 1}, (_, j) => j);
+  for (let i = 1; i <= a.length; i++){
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++)
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[b.length];
+}
+const norm = s => s.toLowerCase().replace(/ё/g, "е").replace(/\s+/g, " ").trim();
 rSearch.addEventListener("input", () => {
-  const q = rSearch.value.trim().toLowerCase();
-  let vis = 0;
-  document.querySelectorAll(".tile").forEach(t => {
-    const r = REGIONS[t.dataset.k];
-    const hit = !q || r.name.toLowerCase().includes(q) || r.short.toLowerCase().includes(q) || r.code.includes(q);
-    t.style.display = hit ? "" : "none";
-    if (hit) vis++;
-  });
+  const raw = rSearch.value.toLowerCase();
+  const q = norm(raw);
+  // варианты запроса: как набрано, транслит, смена раскладки
+  const qv = [q];
+  if (/[a-z`;'[\],.\/]/.test(q)) qv.push(norm(translit(raw)), norm(relayout(raw)));
+  const words = [...new Set(qv.flatMap(v => v.split(" ").filter(Boolean)))];
+  const matchWord = (w, tokens) => tokens.some(tok =>
+    (w.length === 1 ? tok.startsWith(w) : tok.includes(w)) || // одна буква — только первая; дальше подстрока / весь текст
+    (w.length >= 3 && tok.length >= 3 && w.includes(tok)) ||  // запрос шире: «регион 36»
+    (w.length >= 4 && tok.length >= 4 && lev(w, tok) <= (w.length <= 5 ? 1 : 2)) // опечатка
+  );
+  const filter = mode => {
+    let vis = 0;
+    document.querySelectorAll(".tile").forEach(t => {
+      const k = t.dataset.k, r = REGIONS[k];
+      // с чем сравниваем: название по словам, краткое, город, «регион N», код
+      const tokens = [...norm(r.name).split(" "), norm(r.short), norm(CITY[k] || ""), "регион " + r.code, r.code];
+      const hit = !q || (mode === "or"
+        ? words.some(w => matchWord(w, tokens))
+        : words.every(w => matchWord(w, tokens)));
+      t.style.display = hit ? "" : "none";
+      if (hit) vis++;
+    });
+    return vis;
+  };
+  // сначала все слова запроса (И); если пусто и слов несколько — хотя бы одно (ИЛИ)
+  let vis = filter("and");
+  if (vis === 0 && words.length > 1) vis = filter("or");
   document.getElementById("regionEmpty").classList.toggle("show", vis === 0);
 });
 
