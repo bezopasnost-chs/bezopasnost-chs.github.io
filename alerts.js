@@ -14,5 +14,5 @@
 // Пример:
 //   vrn: { t:"bpla", since:"14 декабря, 09:40", note:"по данным ГУ МЧС" },
 const ALERTS = window.ALERTS = {
-  // vrn: { t:"bpla", since:"14 декабря, 09:40", note:"по данным ГУ МЧС" },
+  vrn: { t:"bpla", since:"14 декабря, 09:40", note:"по данным ГУ МЧС" },
 };
