@@ -427,7 +427,7 @@
   <div class="hero-content">
     <div>
       <h2>Действия при ЧС и сигналах ГО</h2>
-      <p>Экстренные номера, официальные каналы оповещения вашего региона и приложение «МЧС России» — всё в одном месте. Воронежская, Тульская, Калужская, Тверская и Волгоградская области.</p>
+      <p>Экстренные номера, официальные каналы оповещения вашего региона и приложение «МЧС России» — всё в одном месте. 16 регионов — от Воронежа и Кубани до Петербурга и Татарстана.</p>
       <div class="buttons">
         <a class="btn btn-primary" href="#emergency">Экстренные вызовы</a>
         <a class="btn btn-outline" href="#kit">Собрать чемодан</a>
@@ -771,7 +771,7 @@ const REGIONS = {
     edds: {t:"ЕДДС г. Тулы", d:"Круглосуточно; с мобильного — 1391", p:"8 (4872) 47-20-37"},
     chan: [
       {net:"mx", t:"МЧС Тульской области — MAX", u:"https://max.ru/id7106063211_gos"},
-      {net:"mx", t:"Правительство области — MAX", u:"https://max.ru/tularegion71"},
+      {net:"mx", t:"Правительство обла��ти — MAX", u:"https://max.ru/tularegion71"},
       {net:"mx", t:"Губернатор Д. Миляев — MAX", u:"https://max.ru/dmilyaev"},
       {net:"vk", t:"МЧС Тульской области — VK", u:"https://vk.com/71mchsgovru", d:"Дублирующий канал сводок"},
       {net:"tg", t:"ГУ МЧС по области — Telegram", u:"https://t.me/mchs71tula"},
@@ -820,10 +820,11 @@ const REGIONS = {
       {net:"tg", t:"МинГОЧС Кубани — Telegram", u:"https://t.me/mingochskk"}
     ],
     useful: [
+      {t:"«Моя Кубань» — приложение края", u:"https://www.rustore.ru/catalog/app/ru.dk.mykuban", d:"Карта укрытий края с офлайн-доступом и памятки при ЧС"},
       {t:"Рекомендации населению (МЧС)", u:"https://23.mchs.gov.ru/deyatelnost/rekomendacii-dlya-naseleniya", d:"Памятки по типам ЧС"},
       {t:"Защита от ЧС — МинГОЧС края", u:"https://mingochs.krasnodar.ru/activity/es_protection", d:"Гражданская оборона и оповещение"}
     ],
-    warn: "В крае два набора официальных каналов — ГУ МЧС и МинГОЧС Кубани, сводки публикуют оба. Возьмите по одному из каждой пары, экстренные оповещения дублируются в приложение «МЧС России»."
+    warn: "В крае два набора официальных каналов — ГУ МЧС и МинГОЧС Кубани, сводки публикуют оба. Возьмите по одному из каждой пары, экстренные оповещения дублируются в приложение «МЧС России». Карта укрытий — в приложении «Моя Кубань»."
   },
   per: {
     name: "Пермский край", short: "Пермский", code: "59",
@@ -860,6 +861,7 @@ const REGIONS = {
       {net:"vk", t:"МЧС Татарстана — VK", u:"https://vk.com/mchs.tatarstan"}
     ],
     useful: [
+      {t:"«Услуги РТ 2.0» — приложение госуслуг региона", u:"https://www.rustore.ru/catalog/app/com.uip.gosuslugi2", d:"Запись к врачу, обращения, документы"},
       {t:"Гражданская оборона (МЧС)", u:"https://16.mchs.gov.ru/deyatelnost/napravleniya-deyatelnosti/grazhdanskaya-oborona", d:"ГО, оповещение, укрытия"},
       {t:"Гражданская защита (МЧС)", u:"https://16.mchs.gov.ru/deyatelnost/napravleniya-deyatelnosti/grazhdanskaya-zashchita", d:"Защита населения и территорий"},
       {t:"Рекомендации населению (МЧС)", u:"https://16.mchs.gov.ru/glavnoe-upravlenie/rekomendacii-naseleniyu", d:"Памятки по типам ЧС"}
@@ -881,6 +883,7 @@ const REGIONS = {
       {net:"tg", t:"Правительство Санкт-Петербурга — Telegram", u:"https://t.me/spbprav"}
     ],
     useful: [
+      {t:"«Госуслуги Санкт-Петербурга» — приложение города", u:"https://www.rustore.ru/catalog/app/com.fls.gosuslugispb", d:"Запись в МФЦ и к врачу, штрафы, льготные лекарства"},
       {t:"Гражданская оборона (МЧС)", u:"https://78.mchs.gov.ru/deyatelnost/grazhdanskaya-oborona", d:"ГО, оповещение, укрытия"},
       {t:"Гражданская защита (МЧС)", u:"https://78.mchs.gov.ru/deyatelnost/grazhdanskaya-zashchita", d:"Защита населения и территорий"},
       {t:"Справочник телефонов города", u:"https://www.gov.spb.ru/helper/phones/", d:"Городские службы и экстренные номера"}
@@ -919,6 +922,7 @@ const REGIONS = {
       {net:"vk", t:"МЧС Нижегородской области — VK", u:"https://vk.com/mchs52"}
     ],
     useful: [
+      {t:"«Госуслуги Нижегородской области» — приложение региона", u:"https://apps.apple.com/ru/app/id6476618333", d:"Запись к врачу, штрафы, недвижимость (iOS)"},
       {t:"Гражданская оборона (МЧС)", u:"https://52.mchs.gov.ru/deyatelnost/grazhdanskaya-oborona", d:"ГО, оповещение, укрытия"},
       {t:"Сигнал «Внимание всем» (МЧС)", u:"https://52.mchs.gov.ru/rekomendacii-naseleniyu/signal-vnimanie-vsem-na-rabochem-meste", d:"Порядок действий по сигналу"}
     ],
