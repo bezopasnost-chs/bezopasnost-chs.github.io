@@ -651,7 +651,7 @@ const REGIONS = {
       {net:"tg", t:"МЧС Белгородской области — Telegram", u:"https://t.me/mchs31"}
     ],
     useful: [
-      {t:"Положение о системах оповещения области (№ 141-пп)", u:"https://31.mchs.gov.ru/documents/territorialnoe-zakonodatelstvo/postanovlenie-pravitelstva-belgorodskoy-oblasti-ot-19-aprelya-2021-goda-141-pp-ob-utverzhdenii-polozheniya-o-sistemakh-opoveshcheniya-naseleniya-belgorodskoy-oblasti", d:"Региональная и муниципальные системы оповещения, КСЭОН"},
+      {t:"Оповещение населения (гражданская оборона)", u:"https://31.mchs.gov.ru/deyatelnost/grazhdanskaya-oborona/opoveshchenie-naseleniya", d:"Сигналы и порядок оповещения в области"},
       {t:"Контакты ГУ МЧС", u:"https://31.mchs.gov.ru/kontakty", d:"Приёмная, телефоны подразделений"}
     ],
     warn: "Экстренные оповещения по области публикуют каналы РСЧС и Оперштаба в MAX — подпишитесь заранее. В приграничных районах сообщения дублируются на FM-радио: «Мир Белогорья» и «Радио Z»."
@@ -728,13 +728,14 @@ const REGIONS = {
     ],
     edds: {t:"ЕДДС", d:"Единая дежурно-диспетчерская служба — вызов через 112", p:"112"},
     chan: [
+      {net:"mx", t:"МЧС Московской области — MAX", u:"https://max.ru/id5036062440_gos", d:"Официальный канал ГУ МЧС по области: сводки и предупреждения"},
       {net:"mx", t:"РСЧС Московская область — MAX", u:"https://max.ru/id5027285419_gos", d:"Официальные сообщения по оповещению и безопасности"}
     ],
     useful: [
       {t:"Система оповещения населения — ГУ МЧС", u:"https://50.mchs.gov.ru/deyatelnost/napravleniya-deyatelnosti/grazhdanskaya-zashchita/sistema-opoveshcheniya-naseleniya", d:"Как устроено оповещение в области"},
       {t:"ЦУКС ГУ МЧС области", u:"https://50.mchs.gov.ru/glavnoe-upravlenie/sily-i-sredstva/centr-upravleniya-v-krizisnyh-situaciyah", d:"Центр управления в кризисных ситуациях"}
     ],
-    warn: "Московская область — отдельный субъект, не путайте с городом Москвой: здесь свои службы и каналы. Подпишитесь на канал «РСЧС Московская область» в MAX."
+    warn: "Московская область — отдельный субъект, не путайте с городом Москвой: здесь свои службы и каналы. Подпишитесь на каналы «МЧС Московской области» и «РСЧС Московская область» в MAX."
   },
   ryz: {
     name: "Рязанская область", short: "Рязанская", code: "62",
@@ -745,13 +746,14 @@ const REGIONS = {
     ],
     edds: {t:"ЕДДС г. Рязани", d:"Оперативный дежурный ГО и ЧС города; экстренные службы — 112", p:"+7 (4912) 25-00-51"},
     chan: [
+      {net:"mx", t:"МЧС Рязанской области — MAX", u:"https://max.ru/id6234010196_gos", d:"Сводки, предупреждения, угрозы БПЛА"},
       {net:"mx", t:"РСЧС Рязанская область — MAX", u:"https://max.ru/RSCHS_Ryazan", d:"Экстренное информирование: ЧС, погода, угрозы БПЛА"}
     ],
     useful: [
       {t:"Перечень муниципальных ЕДДС области", u:"https://ryazan.gov.ru/direction/organy_mestnogo_samoupravleniya_ryazanskoy_oblasti/edds_munitsipalnykh_obrazovaniy/", d:"Телефоны ЕДДС всех округов"},
       {t:"Памятки по гражданской обороне", u:"https://62.mchs.gov.ru/deyatelnost/grazhdanskaya-oborona/pamyatki-i-plakaty-po-grazhdanskoy-oborone", d:"Плакаты и памятки ГУ МЧС"}
     ],
-    warn: "Экстренная информация по области, включая угрозы БПЛА, публикуется в канале «РСЧС Рязанская область» в MAX — подпишитесь заранее."
+    warn: "Экстренная информация по области, включая угрозы БПЛА, публикуется в каналах «МЧС Рязанской области» и «РСЧС Рязанская область» в MAX — подпишитесь заранее."
   },
   tver: {
     name: "Тверская область", short: "Тверская", code: "69",
@@ -769,7 +771,7 @@ const REGIONS = {
       {net:"tg", t:"Правительство области — Telegram", u:"https://t.me/pul69"}
     ],
     useful: [
-      {t:"Оповещение населения (гражданская оборона)", u:"https://69.mchs.gov.ru/deyatelnost/grazhdanskaya-oborona/opoveshchenie-naseleniya", d:"Сигналы и порядок оповещения"},
+      {t:"Комплексная система экстренного оповещения населения", u:"https://69.mchs.gov.ru/deyatelnost/poleznaya-informaciya/dopolnitelnye-stranicy/staticheskie-stranicy/kompleksnaya-sistema-ekstrennogo-opoveshcheniya-naseleniya", d:"КСЭОН области: сирены и сигналы"},
       {t:"Оперативная информация ГУ МЧС", u:"https://69.mchs.gov.ru/deyatelnost/press-centr/operativnaya-informaciya", d:"Штормовые предупреждения и сводки"}
     ],
     warn: "Оповещения губернатора публикуются в мессенджере MAX — канал «Королёв». Дублируются в каналах правительства ниже."
@@ -805,6 +807,7 @@ const REGIONS = {
     ],
     edds: {t:"ЕДДС", d:"Единая дежурно-диспетчерская служба — вызов через 112", p:"112"},
     chan: [
+      {net:"mx", t:"МЧС Ярославской области — MAX", u:"https://max.ru/id7604071046_gos", d:"Сводки и предупреждения ГУ МЧС"},
       {net:"mx", t:"РСЧС Ярославская область — MAX", u:"https://max.ru/id7604217947_gos2", d:"Дублирует экстренную информацию из приложения «МЧС России»"},
       {net:"tg", t:"МЧС Ярославской области — Telegram", u:"https://t.me/mchsyaroslavl"},
       {net:"vk", t:"МЧС Ярославской области — VK", u:"https://vk.com/mchs.yaroslavl"},
@@ -812,9 +815,9 @@ const REGIONS = {
     ],
     useful: [
       {t:"Защита населения и ГО — министерство", u:"https://portal.yarregion.ru/depts-drb/doc/section.php?SECTION_CODE=zashchita-naseleniya-i-territoriy-ot-chs-grazhdanskaya-oborona", d:"Раздел министерства региональной безопасности"},
-      {t:"ЦУКС Ярославской области", u:"https://76.mchs.gov.ru/glavnoe-upravlenie/sily-i-ssredstva/cuks-yaroslavskoy-oblasti", d:"Центр управления в кризисных ситуациях"}
+      {t:"Гражданская оборона (МЧС)", u:"https://76.mchs.gov.ru/deyatelnost/grazhdanskaya-oborona", d:"ГО, оповещение и укрытия"}
     ],
-    warn: "Подпишитесь заранее на несколько официальных каналов: РСЧС области в MAX и каналы МЧС ниже. Экстренную информацию дублируют в приложение «МЧС России»."
+    warn: "Подпишитесь заранее на несколько официальных каналов: МЧС и РСЧС области в MAX и каналы МЧС ниже. Экстренную информацию дублируют в приложение «МЧС России»."
   },
   krd: {
     name: "Краснодарский край", short: "Краснодарский", code: "23",
@@ -850,6 +853,8 @@ const REGIONS = {
     chan: [
       {net:"mx", t:"МЧС Прикамья — MAX", u:"https://max.ru/mchsprikamia"},
       {net:"mx", t:"МЧС Прикамья — MAX, дублирующий", u:"https://max.ru/id5902042833_gos"},
+      {net:"mx", t:"Правительство Пермского края — MAX", u:"https://max.ru/permkrai", d:"Официальный канал правительства края"},
+      {net:"mx", t:"Губернатор Д. Махонин — MAX", u:"https://max.ru/mahonin59", d:"Официальный канал губернатора"},
       {net:"tg", t:"МЧС Прикамья — Telegram", u:"https://t.me/mchs_prikamia"},
       {net:"vk", t:"МЧС Прикамья — VK", u:"https://vk.com/club77410749", d:"Дублирующий канал"},
       {net:"vk", t:"Министерство территориальной безопасности — VK", u:"https://vk.com/mtb_permkrai"}
@@ -858,7 +863,7 @@ const REGIONS = {
       {t:"Гражданская оборона (МЧС)", u:"https://59.mchs.gov.ru/deyatelnost/grazhdanskaya-oborona", d:"ГО, оповещение, укрытия"},
       {t:"ЕДДС Перми — сайт города", u:"https://www.gorodperm.ru/actions/mob/edds/", d:"Телефоны дежурных служб города"}
     ],
-    warn: "Каналы МЧС Прикамья дублируют друг друга в MAX, Telegram и VK — достаточно подписаться на один. Экстренные оповещения приходят в приложение «МЧС России»."
+    warn: "Каналы МЧС Прикамья дублируют друг друга в MAX, Telegram и VK — достаточно подписаться на один. Оповещения по краю — в каналах правительства и губернатора в MAX, экстренные приходят в приложение «МЧС России»."
   },
   tat: {
     name: "Республика Татарстан", short: "Татарстан", code: "16",
