@@ -66,8 +66,6 @@
   /* ── Красная полоса «Внимание всем!» ──────────── */
   .top-alert{background:linear-gradient(180deg,var(--red),var(--red-dark)); color:#fff; padding:9px 20px; text-align:center; font-weight:700; letter-spacing:.3px; font-size:13.5px; display:flex; align-items:center; justify-content:center; gap:10px}
   .top-alert::before{content:"!"; flex:none; width:26px; height:20px; border-radius:7px; background:rgba(255,255,255,.18); display:inline-flex; align-items:center; justify-content:center; font-weight:900; font-size:13px}
-  .season-alert{background:#241147; color:#cfc4ea; padding:8px 20px; text-align:center; font-size:13px; line-height:1.45}
-  .season-alert b{color:var(--teal)}
 
   /* ── Hero ─────────────────────────────────────── */
   .hero{position:relative; overflow:hidden; padding:42px 40px 38px;
@@ -285,7 +283,7 @@
 
   /* ── Печать ───────────────────────────────────── */
   @media print{
-    .top-alert,.season-alert,header,nav,.buttons,.rp-close,.region-grid,.region-search,.region-empty,.skip,.memo-tabs,.memo-fold-row,.sos-num:hover{display:none}
+    .top-alert,header,nav,.buttons,.rp-close,.region-grid,.region-search,.region-empty,.skip,.memo-tabs,.memo-fold-row,.sos-num:hover{display:none}
     body{background:#fff; zoom:1}
     .hero{background:#fff; padding:8px 0}
     .hero h2,.hero p{color:#000}
@@ -372,7 +370,6 @@
 </header>
 
 <div class="top-alert">Внимание: услышали вой сирен — это сигнал «Внимание всем!». Включите телевизор или радио на местном канале и слушайте речевое сообщение.</div>
-<div class="season-alert" id="seasonAlert" role="note"><b>Зима.</b> Гололёд, метель, мороз. Прогноз неблагоприятной погоды — в карточке вашего региона. В машину на дальнюю поездку: тёплые вещи, зарядный кабель, фонарик.</div>
 
 <main>
   <section class="section" id="emergency" aria-labelledby="h-em">
@@ -1440,20 +1437,6 @@ const KIT = {
     open.setAttribute("aria-expanded", "false");
     try { cover.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) { cover.scrollIntoView(); }
   });
-})();
-
-// ── Сезонный совет вверху: меняется по месяцу ──
-(() => {
-  const el = document.getElementById("seasonAlert");
-  if (!el) return;
-  const S = {
-    winter: "<b>Зима.</b> Гололёд, метель, мороз. Прогноз неблагоприятной погоды — в карточке вашего региона. В машину на дальнюю поездку: тёплые вещи, зарядный кабель, фонарик.",
-    spring: "<b>Весна.</b> Половодье и паводок. Не выходите на лёд после первых оттепелей, не ставьте машину у реки. Уровень воды и предупреждения — в карточке региона.",
-    summer: "<b>Лето.</b> Жара, грозы, природные пожары. В жару — больше воды, меньше солнца с 11 до 16. При задымлении от пожаров закрывайте окна и используйте влажную маску.",
-    autumn: "<b>Осень.</b> Штормовой ветер, туман, первые заморозки. При предупреждении о ветре не паркуйтесь под деревьями и вывесками, держите фонарик под рукой."
-  };
-  const m = new Date().getMonth();
-  el.innerHTML = m === 11 || m <= 1 ? S.winter : m <= 4 ? S.spring : m <= 7 ? S.summer : S.autumn;
 })();
 
 // ── Scrollspy: подсвечиваем раздел, на котором находится посетитель ──
