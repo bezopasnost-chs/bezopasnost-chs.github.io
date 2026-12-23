@@ -1,6 +1,6 @@
 // Офлайн-кэш портала «Безопасность в ЧС».
 // Версию менять при каждом обновлении index.html — это обновит кэш у всех.
-const VERSION = 'v25';
+const VERSION = 'v26';
 const CACHE = 'bezopasnost-chs-' + VERSION;
 
 // GitHub Pages отдаёт страницу и как ./, и как ./index.html — это два разных

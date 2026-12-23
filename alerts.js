@@ -9,7 +9,7 @@
 //   mos msk ryz yar krd per tat spb len niz — и добавленные 23.12.2026:
 //   sve che kur ore tyu tom oms nsk kem alt bas udm sam uly pen ivn krs lip
 //   tam bry orl kgd vog arh mur kom kos smol chv mari mor ros ast kry kbr
-//   krc rso dag sta irk zab pri khab sak yku hak
+//   krc rso dag sta irk zab pri khab sak yku hak ral
 // Типы: bpla — БПЛА; trevoga — воздушная тревога; storm — шторм;
 //   pavodok — паводок; fire — природный пожар; ahov — химическая угроза;
 //   other — иная опасность (текст в note).
