@@ -6,7 +6,10 @@
 //
 // Формат строки:  ключ: { t:"тип", since:"дата, время", note:"источник" },
 //   since и note — необязательны. Ключи регионов: vrn tula kal tver vol bel
-//   mos msk ryz yar krd per tat spb len niz
+//   mos msk ryz yar krd per tat spb len niz — и добавленные 23.12.2026:
+//   sve che kur ore tyu tom oms nsk kem alt bas udm sam uly pen ivn krs lip
+//   tam bry orl kgd vog arh mur kom kos smol chv mari mor ros ast kry kbr
+//   krc rso dag sta irk zab pri khab sak yku hak
 // Типы: bpla — БПЛА; trevoga — воздушная тревога; storm — шторм;
 //   pavodok — паводок; fire — природный пожар; ahov — химическая угроза;
 //   other — иная опасность (текст в note).
